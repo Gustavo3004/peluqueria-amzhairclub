@@ -1,0 +1,124 @@
+<section class="py-5">
+  <div class="container px-5">
+    <div class="bg-light rounded-4 py-5 px-4 px-md-5">
+      <div class="text-center mb-5">
+        <div class="feature bg-primary bg-gradient-primary-to-secondary text-white rounded-3 mb-3">
+          <i class="bi bi-calendar-check"></i>
+        </div>
+        <h1 class="fw-bolder"><span class="text-gradient d-inline">Reserva tu cita</span></h1>
+        <p class="lead fw-normal text-muted mb-0">Completa el formulario y separa tu horario en The Amazing Hair Club</p>
+      </div>
+
+      <div class="row gx-5 justify-content-center">
+        <div class="col-lg-9 col-xl-7">
+
+          @if (reservaConfirmada()) {
+            <div class="text-center py-4">
+              <div class="feature bg-success text-white rounded-circle mb-3 mx-auto">
+                <i class="bi bi-check-lg"></i>
+              </div>
+              <h3 class="fw-bolder">¡Reserva enviada con éxito!</h3>
+              <p class="text-muted">
+                Hemos recibido tu solicitud. Nos pondremos en contacto contigo para confirmar tu cita.
+              </p>
+              <button class="btn btn-outline-primary rounded-pill px-4" type="button" (click)="nuevaReserva()">
+                Hacer otra reserva
+              </button>
+            </div>
+          } @else {
+            <form (submit)="onReservar($event)">
+
+              <h5 class="fw-bolder mb-3"><i class="bi bi-person-circle me-2"></i>Tus datos</h5>
+              <div class="row gx-3">
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input class="form-control" id="nombre" type="text" placeholder="Nombre" required />
+                    <label for="nombre">Nombres</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input class="form-control" id="apellido" type="text" placeholder="Apellido" required />
+                    <label for="apellido">Apellidos</label>
+                  </div>
+                </div>
+              </div>
+              <div class="row gx-3">
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input class="form-control" id="telefono" type="tel" placeholder="987 654 321" required />
+                    <label for="telefono">Teléfono / WhatsApp</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input class="form-control" id="email" type="email" placeholder="nombre@ejemplo.com" required />
+                    <label for="email">Correo electrónico</label>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="my-4">
+
+              <h5 class="fw-bolder mb-3"><i class="bi bi-scissors me-2"></i>Detalles de la cita</h5>
+              <div class="row gx-3">
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" id="servicio" required>
+                      <option value="" selected disabled>Selecciona un servicio</option>
+                      <option value="corte">Cortes &amp; peinados</option>
+                      <option value="color">Color, mechas &amp; balayage</option>
+                      <option value="tratamiento">Tratamientos capilares</option>
+                      <option value="manicure">Manicure &amp; pedicure</option>
+                      <option value="maquillaje">Maquillaje &amp; novias</option>
+                    </select>
+                    <label for="servicio">Servicio</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <select class="form-select" id="estilista">
+                      <option value="" selected>Sin preferencia</option>
+                      <option value="valeria">Valeria Gómez</option>
+                      <option value="renzo">Renzo Díaz</option>
+                      <option value="camila">Camila Torres</option>
+                    </select>
+                    <label for="estilista">Estilista (opcional)</label>
+                  </div>
+                </div>
+              </div>
+              <div class="row gx-3">
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input class="form-control" id="fecha" type="date" required />
+                    <label for="fecha">Fecha</label>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-floating mb-3">
+                    <input class="form-control" id="hora" type="time" required />
+                    <label for="hora">Hora</label>
+                  </div>
+                </div>
+              </div>
+              <div class="form-floating mb-4">
+                <textarea class="form-control" id="comentario" placeholder="Comentario adicional" style="height: 8rem"></textarea>
+                <label for="comentario">Comentario adicional (opcional)</label>
+              </div>
+
+              <div class="d-grid">
+                <button class="btn btn-primary btn-lg rounded-pill" type="submit">
+                  <i class="bi bi-calendar-check me-2"></i>Confirmar reserva
+                </button>
+              </div>
+              <p class="small text-muted text-center mt-3 mb-0">
+                Te contactaremos para confirmar la disponibilidad del horario elegido.
+              </p>
+            </form>
+          }
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

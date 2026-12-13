@@ -1,0 +1,80 @@
+<section class="gradient-form min-vh-100 d-flex align-items-center">
+  <div class="container py-5">
+    <div class="row d-flex justify-content-center align-items-center">
+      <div class="col-xl-10">
+        <div class="card rounded-4 shadow border-0">
+          <div class="row g-0">
+
+            <!-- Columna del formulario -->
+            <div class="col-lg-6">
+              <div class="card-body p-4 p-md-5">
+
+                <div class="text-center mb-4">
+                  <i class="bi bi-scissors text-primary" style="font-size: 2.5rem;"></i>
+                  <h4 class="mt-2 mb-1 fw-bolder" style="font-family: 'Playfair Display', serif;">The Amazing Hair Club</h4>
+                  <p class="text-muted small mb-0">Acceso para personal autorizado</p>
+                </div>
+
+                <div class="alert alert-warning small rounded-3" role="alert">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Necesitas el backend corriendo en <code>localhost:8080</code>. Usuario de prueba:
+                  <code>admin&#64;theamazinghairclub.pe</code> / <code>admin123</code>.
+                </div>
+
+                @if (errorMsg()) {
+                  <div class="alert alert-danger small rounded-3" role="alert">
+                    <i class="bi bi-exclamation-triangle me-1"></i>{{ errorMsg() }}
+                  </div>
+                }
+
+                <form (submit)="onSubmit($event)">
+                  <div class="form-floating mb-3">
+                    <input type="email" id="usuario" class="form-control" placeholder="nombre@theamazinghairclub.pe"
+                      [value]="correo()" (input)="onCorreoChange($any($event.target).value)" required />
+                    <label for="usuario">Usuario o correo</label>
+                  </div>
+
+                  <div class="form-floating mb-4">
+                    <input type="password" id="clave" class="form-control" placeholder="Contraseña"
+                      [value]="password()" (input)="onPasswordChange($any($event.target).value)" required />
+                    <label for="clave">Contraseña</label>
+                  </div>
+
+                  <div class="d-grid mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg rounded-pill" [disabled]="loading()">
+                      @if (loading()) {
+                        <span class="spinner-border spinner-border-sm me-2" role="status"></span>Ingresando...
+                      } @else {
+                        <span><i class="bi bi-box-arrow-in-right me-2"></i>Ingresar</span>
+                      }
+                    </button>
+                  </div>
+                </form>
+
+                <div class="text-center mt-3">
+                  <a class="small text-muted text-decoration-none" routerLink="/inicio">
+                    <i class="bi bi-arrow-left me-1"></i>Volver a la página principal
+                  </a>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Columna decorativa -->
+            <div class="col-lg-6 d-none d-lg-flex align-items-center bg-gradient-primary-to-secondary rounded-end-4">
+              <div class="text-white px-4 py-5 p-md-5">
+                <h4 class="mb-4 fw-bolder">Gestión de inventario</h4>
+                <p class="small mb-0">
+                  Desde aquí, el equipo de The Amazing Hair Club controla el stock de productos,
+                  sus categorías y registra las ventas del local. Esta área
+                  no está disponible para el público general.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

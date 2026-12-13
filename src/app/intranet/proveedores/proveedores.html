@@ -1,0 +1,86 @@
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h2 class="fw-bolder mb-1">Proveedores</h2>
+    <p class="text-muted mb-0">Empresas que abastecen los productos de la peluquería</p>
+  </div>
+</div>
+
+@if (mensaje(); as m) {
+  <div class="alert small rounded-3 mb-4" [class.alert-success]="m.tipo === 'success'" [class.alert-danger]="m.tipo === 'danger'" role="alert">
+    {{ m.texto }}
+  </div>
+}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body">
+        <h5 class="fw-bolder mb-3">{{ editandoId() ? 'Editar proveedor' : 'Nuevo proveedor' }}</h5>
+        <form (submit)="guardar($event)">
+          <div class="mb-3">
+            <label class="form-label small fw-bolder">Nombre</label>
+            <input type="text" class="form-control" [ngModel]="nombre()" (ngModelChange)="nombre.set($event)" name="nombre" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bolder">Contacto</label>
+            <input type="text" class="form-control" [ngModel]="contacto()" (ngModelChange)="contacto.set($event)" name="contacto" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bolder">Teléfono</label>
+            <input type="text" class="form-control" [ngModel]="telefono()" (ngModelChange)="telefono.set($event)" name="telefono" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bolder">Email</label>
+            <input type="email" class="form-control" [ngModel]="email()" (ngModelChange)="email.set($event)" name="email" />
+          </div>
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary rounded-pill">
+              <i class="bi bi-check-lg me-1"></i>{{ editandoId() ? 'Guardar cambios' : 'Registrar proveedor' }}
+            </button>
+            @if (editandoId()) {
+              <button type="button" class="btn btn-outline-secondary rounded-pill" (click)="limpiarFormulario()">Cancelar</button>
+            }
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Proveedor</th>
+                <th>Contacto</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of proveedores(); track p.id) {
+                <tr>
+                  <td>{{ p.nombre }}</td>
+                  <td>{{ p.contacto }}</td>
+                  <td>{{ p.telefono }}</td>
+                  <td>{{ p.email }}</td>
+                  <td class="text-end">
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill me-1" (click)="editar(p)"><i class="bi bi-pencil"></i></button>
+                    <button class="btn btn-sm btn-outline-danger rounded-pill" (click)="eliminar(p.id!)"><i class="bi bi-trash"></i></button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr><td colspan="5" class="text-center text-muted py-4">
+                  {{ cargando() ? 'Cargando proveedores...' : 'Sin proveedores registrados todavía.' }}
+                </td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

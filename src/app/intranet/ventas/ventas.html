@@ -1,0 +1,106 @@
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h2 class="fw-bolder mb-1">Ventas</h2>
+    <p class="text-muted mb-0">Registro de ventas de productos del inventario</p>
+  </div>
+</div>
+
+@if (mensaje(); as m) {
+  <div class="alert small rounded-3 mb-4" [class.alert-success]="m.tipo === 'success'" [class.alert-danger]="m.tipo === 'danger'" role="alert">
+    {{ m.texto }}
+  </div>
+}
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body">
+        <h5 class="fw-bolder mb-3">Nueva venta</h5>
+        <div class="row">
+          <div class="col-8 mb-3">
+            <label class="form-label small fw-bolder">Producto</label>
+            <select class="form-select" [ngModel]="productoSeleccionado()" (ngModelChange)="productoSeleccionado.set($event)">
+              <option [ngValue]="0" disabled>Selecciona un producto</option>
+              @for (p of productos(); track p.id) {
+                <option [ngValue]="p.id">{{ p.nombre }} ({{ p.precio_unitario | currency:'PEN':'S/ ' }})</option>
+              }
+            </select>
+          </div>
+          <div class="col-4 mb-3">
+            <label class="form-label small fw-bolder">Cantidad</label>
+            <input type="number" class="form-control" min="1" [ngModel]="cantidad()" (ngModelChange)="cantidad.set($event)" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline-primary rounded-pill w-100 mb-3" (click)="agregarAlCarrito()">
+          <i class="bi bi-cart-plus me-1"></i>Agregar al carrito
+        </button>
+
+        <ul class="list-group list-group-flush mb-3">
+          @for (d of carrito(); track $index) {
+            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+              <span class="small">{{ d.nombreProducto }} x{{ d.cantidad }}</span>
+              <span class="small fw-bolder">
+                {{ d.subtotal | currency:'PEN':'S/ ' }}
+                <button type="button" class="btn btn-sm btn-link text-danger p-0 ms-2" (click)="quitarDelCarrito($index)"><i class="bi bi-x-circle"></i></button>
+              </span>
+            </li>
+          } @empty {
+            <li class="list-group-item px-0 text-muted small">El carrito está vacío.</li>
+          }
+        </ul>
+
+        <div class="mb-3">
+          <label class="form-label small fw-bolder">Método de pago</label>
+          <select class="form-select" [ngModel]="metodoPago()" (ngModelChange)="metodoPago.set($event)">
+            <option>Efectivo</option>
+            <option>Tarjeta</option>
+            <option>Yape/Plin</option>
+          </select>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-bolder">Total</span>
+          <span class="fw-bolder fs-5">{{ totalCarrito() | currency:'PEN':'S/ ' }}</span>
+        </div>
+
+        <button type="button" class="btn btn-primary rounded-pill w-100" (click)="registrarVenta()">
+          <i class="bi bi-check-lg me-1"></i>Registrar venta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body">
+        <h5 class="fw-bolder mb-3">Historial de ventas</h5>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Fecha</th>
+                <th>Atendido por</th>
+                <th>Método de pago</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (v of ventas(); track v.id) {
+                <tr>
+                  <td>{{ v.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+                  <td>{{ v.nombreUsuario }}</td>
+                  <td>{{ v.metodoPago }}</td>
+                  <td>{{ v.total | currency:'PEN':'S/ ' }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="4" class="text-center text-muted py-4">
+                  {{ cargando() ? 'Cargando ventas...' : 'Sin ventas registradas todavía.' }}
+                </td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

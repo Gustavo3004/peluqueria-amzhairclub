@@ -1,0 +1,67 @@
+<div class="d-flex align-items-center justify-content-between mb-4">
+  <div>
+    <h2 class="fw-bolder mb-1">Movimientos de stock</h2>
+    <p class="text-muted mb-0">Historial de entradas y salidas de productos del inventario</p>
+  </div>
+  <button class="btn btn-primary rounded-pill px-4" type="button" disabled>
+    <i class="bi bi-plus-lg me-1"></i>Nuevo movimiento
+  </button>
+</div>
+
+<div class="alert alert-warning small rounded-3 mb-4" role="alert">
+  <i class="bi bi-info-circle me-1"></i>
+  Vista de ejemplo. El registro de movimientos todavía no está conectado a una base de datos.
+</div>
+
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Tipo</th>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Fecha</th>
+            <th>Responsable</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge bg-success bg-opacity-25 text-success">Entrada</span></td>
+            <td>Shampoo hidratante 1L</td>
+            <td>20</td>
+            <td>10/10/2026</td>
+            <td>Valeria Gómez</td>
+            <td>Reposición de compra a proveedor</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-danger bg-opacity-25 text-danger">Salida</span></td>
+            <td>Tinte permanente - rubio ceniza</td>
+            <td>3</td>
+            <td>10/10/2026</td>
+            <td>Renzo Díaz</td>
+            <td>Uso en servicio de coloración</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-danger bg-opacity-25 text-danger">Salida</span></td>
+            <td>Oxidante 20 vol 1L</td>
+            <td>2</td>
+            <td>11/10/2026</td>
+            <td>Camila Torres</td>
+            <td>Uso en servicio de coloración</td>
+          </tr>
+          <tr>
+            <td><span class="badge bg-success bg-opacity-25 text-success">Entrada</span></td>
+            <td>Ampolla de keratina</td>
+            <td>15</td>
+            <td>11/10/2026</td>
+            <td>Valeria Gómez</td>
+            <td>Reposición de compra a proveedor</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
